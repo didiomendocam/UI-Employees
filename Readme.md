@@ -118,15 +118,32 @@ O login utiliza o endpoint `/api/auth/login` do backend, que:
 5. Frontend armazena token no localStorage
 6. Token é enviado automaticamente em requisições subsequentes via interceptor
 
-## 🎯 Próximos Passos
+## 🔧 Modo Offline / Mock
 
-- [x] Implementar autenticação ✅
-- [x] Adicionar testes unitários ✅
-- [ ] Criar páginas de listagem de funcionários
-- [ ] Implementar CRUD de funcionários
-- [ ] Adicionar validação de formulários
-- [ ] Implementar tratamento de erros
+O sistema possui um modo offline que funciona quando o backend não está disponível:
+
+### Credenciais Padrão (Modo Offline)
+
+Quando o backend estiver offline, você pode usar as seguintes credenciais:
+
+- **Email:** `admin@example.com`
+- **Senha:** `admin123`
+
+### Funcionalidades do Modo Offline
+
+- ✅ Autenticação mockada
+- ✅ CRUD completo de funcionários
+- ✅ Dados persistidos em localStorage
+- ✅ 3 funcionários de exemplo pré-cadastrados
+- ✅ Indicador visual quando em modo mock
+
+### Como Funciona
+
+1. O sistema tenta conectar ao backend primeiro
+2. Se o backend estiver offline, automaticamente usa dados mockados
+3. Todos os dados são salvos no localStorage
+4. Um badge amarelo aparece indicando "Modo Offline - Dados Mockados"
 
 ## 📝 Notas
 
-Este projeto está integrado com o backend Api-Employee e utiliza a arquitetura hexagonal para comunicação com a API.
+Este projeto está integrado com o backend Api-Employee e utiliza a arquitetura hexagonal para comunicação com a API. Quando o backend estiver offline, o sistema funciona com dados mockados em localStorage.

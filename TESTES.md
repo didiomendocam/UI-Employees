@@ -12,13 +12,24 @@ src/
 │   └── __tests__/
 │       ├── auth.service.test.ts      # Testes do serviço de autenticação
 │       └── AuthContext.test.tsx      # Testes do contexto de autenticação
+├── components/
+│   └── __tests__/
+│       └── EmployeeForm.test.tsx     # Testes do formulário de funcionário
 ├── pages/
+│   ├── employees/
+│   │   └── __tests__/
+│   │       ├── EmployeesListPage.test.tsx    # Testes da listagem
+│   │       ├── CreateEmployeePage.test.tsx   # Testes da criação
+│   │       └── EditEmployeePage.test.tsx     # Testes da edição
 │   └── login/
 │       └── __tests__/
 │           └── LoginPage.test.tsx    # Testes da página de login
 ├── routes/
 │   └── __tests__/
 │       └── ProtectedRoute.test.tsx   # Testes da rota protegida
+├── services/
+│   └── __tests__/
+│       └── employee.service.test.ts  # Testes do serviço de funcionários
 └── test/
     ├── setup.ts                      # Configuração global dos testes
     └── testUtils.tsx                  # Utilitários para testes
@@ -26,7 +37,9 @@ src/
 
 ## 🧪 Testes Implementados
 
-### 1. auth.service.test.ts
+### Autenticação
+
+#### 1. auth.service.test.ts
 
 Testa o serviço de autenticação que faz a comunicação com o backend:
 
@@ -36,7 +49,7 @@ Testa o serviço de autenticação que faz a comunicação com o backend:
 - ✅ **Outros erros**: Testa propagação de erros diferentes de 401
 - ✅ **Erros de rede**: Testa tratamento de erros de conexão
 
-### 2. AuthContext.test.tsx
+#### 2. AuthContext.test.tsx
 
 Testa o contexto de autenticação e gerenciamento de estado:
 
@@ -47,7 +60,7 @@ Testa o contexto de autenticação e gerenciamento de estado:
 - ✅ **Logout**: Testa remoção de token e limpeza de estado
 - ✅ **Token não recebido**: Testa erro quando servidor não retorna token
 
-### 3. LoginPage.test.tsx
+#### 3. LoginPage.test.tsx
 
 Testa o componente da página de login:
 
@@ -59,7 +72,7 @@ Testa o componente da página de login:
 - ✅ **Validação HTML5**: Testa validação de campos obrigatórios
 - ✅ **Limpeza de erros**: Testa remoção de mensagens de erro
 
-### 4. ProtectedRoute.test.tsx
+#### 4. ProtectedRoute.test.tsx
 
 Testa o componente de rota protegida:
 
@@ -67,6 +80,64 @@ Testa o componente de rota protegida:
 - ✅ **Redirecionamento quando não autenticado**: Testa bloqueio de acesso
 - ✅ **Estado de loading**: Testa indicador durante verificação
 - ✅ **Transição de estados**: Testa mudanças de estado de autenticação
+
+### CRUD de Funcionários
+
+#### 5. employee.service.test.ts
+
+Testa o serviço de gerenciamento de funcionários:
+
+- ✅ **getAll**: Testa listagem de todos os funcionários
+- ✅ **getById**: Testa busca de funcionário por ID
+- ✅ **create**: Testa criação de novo funcionário
+- ✅ **update**: Testa atualização de funcionário existente
+- ✅ **delete**: Testa exclusão de funcionário
+- ✅ **Tratamento de erros**: Testa erros 404, 400, etc.
+
+#### 6. EmployeeForm.test.tsx
+
+Testa o componente de formulário de funcionário:
+
+- ✅ **Renderização**: Verifica todos os campos do formulário
+- ✅ **Campo de senha**: Testa exibição condicional do campo senha
+- ✅ **Dados iniciais**: Testa preenchimento com dados existentes
+- ✅ **Validação**: Testa validação de campos obrigatórios e formato de email
+- ✅ **Submissão**: Testa envio de dados corretos
+- ✅ **Telefones**: Testa adição/remoção de telefones (máximo 2)
+- ✅ **Estado de loading**: Testa desabilitação durante carregamento
+
+#### 7. EmployeesListPage.test.tsx
+
+Testa a página de listagem de funcionários:
+
+- ✅ **Estado de loading**: Testa exibição durante carregamento
+- ✅ **Listagem**: Testa exibição de lista de funcionários
+- ✅ **Estado vazio**: Testa mensagem quando não há funcionários
+- ✅ **Tratamento de erros**: Testa exibição de erros
+- ✅ **Navegação**: Testa navegação para criar/editar
+- ✅ **Exclusão**: Testa exclusão com confirmação
+- ✅ **Logout**: Testa funcionalidade de logout
+- ✅ **Exibição de dados**: Testa badges de cargo e telefones
+
+#### 8. CreateEmployeePage.test.tsx
+
+Testa a página de criação de funcionário:
+
+- ✅ **Renderização**: Verifica título e formulário
+- ✅ **Navegação**: Testa botão voltar
+- ✅ **Criação**: Testa criação e redirecionamento
+- ✅ **Estado de loading**: Testa durante criação
+
+#### 9. EditEmployeePage.test.tsx
+
+Testa a página de edição de funcionário:
+
+- ✅ **Carregamento**: Testa loading ao buscar funcionário
+- ✅ **Renderização**: Testa formulário preenchido com dados
+- ✅ **Erro**: Testa quando funcionário não é encontrado
+- ✅ **Navegação**: Testa botão voltar
+- ✅ **Atualização**: Testa atualização e redirecionamento
+- ✅ **Estado de loading**: Testa durante atualização
 
 ## 🛠️ Configuração
 
@@ -114,10 +185,18 @@ npm test -- src/auth/__tests__/auth.service.test.ts
 
 Os testes cobrem:
 
+### Autenticação
 - ✅ Serviço de autenticação (100%)
 - ✅ Contexto de autenticação (100%)
 - ✅ Página de login (100%)
 - ✅ Rota protegida (100%)
+
+### CRUD de Funcionários
+- ✅ Serviço de funcionários (100%)
+- ✅ Componente de formulário (100%)
+- ✅ Página de listagem (100%)
+- ✅ Página de criação (100%)
+- ✅ Página de edição (100%)
 
 ## ⚠️ Nota sobre Node.js
 
@@ -156,10 +235,4 @@ it('deve fazer algo quando condição', async () => {
 - Uso de `waitFor()` para aguardar atualizações do DOM
 - Uso de `act()` para envolver atualizações de estado
 
-## 🔄 Próximos Passos
 
-- [ ] Adicionar testes de integração
-- [ ] Adicionar testes E2E com Playwright ou Cypress
-- [ ] Configurar CI/CD para execução automática de testes
-- [ ] Adicionar testes de acessibilidade
-- [ ] Adicionar testes de performance

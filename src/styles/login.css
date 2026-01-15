@@ -165,29 +165,31 @@
   gap: 0.5rem;
 }
 
+.form-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
 .form-label {
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--text-primary);
+  margin: 0;
 }
 
-.input-wrapper {
-  position: relative;
-  display: flex;
-  align-items: center;
-}
-
-.input-icon {
-  position: absolute;
-  left: 1rem;
+.form-label-icon {
+  flex-shrink: 0;
   color: var(--text-secondary);
-  pointer-events: none;
-  z-index: 1;
+  width: 18px;
+  height: 18px;
+  display: block;
 }
 
 .form-input {
   width: 100%;
-  padding: 0.875rem 1rem 0.875rem 3rem;
+  padding: 0.875rem 1rem;
   font-size: 1rem;
   border: 2px solid var(--border-color);
   border-radius: 12px;
@@ -195,6 +197,7 @@
   color: var(--text-primary);
   transition: all 0.2s ease;
   outline: none;
+  margin-top: 0.5rem;
 }
 
 .form-input:focus {
@@ -261,15 +264,93 @@
 
 .login-footer {
   margin-top: 2rem;
-  text-align: center;
   padding-top: 2rem;
   border-top: 1px solid var(--border-color);
 }
 
-.login-footer p {
+.copyright {
+  text-align: center;
   font-size: 0.75rem;
   color: var(--text-secondary);
+  margin: 1rem 0 0 0;
+}
+
+/* Mock Credentials Info - Layout Melhorado */
+.mock-credentials-info {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+  border: 1px solid rgba(102, 126, 234, 0.2);
+  border-radius: 12px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.mock-info-header {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-bottom: 0.75rem;
+  color: var(--primary-color);
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.mock-info-header svg {
+  flex-shrink: 0;
+  color: var(--primary-color);
+  width: 20px;
+  height: 20px;
   margin: 0;
+  padding: 0;
+}
+
+.mock-info-header span {
+  margin: 0;
+  padding: 0;
+}
+
+.mock-info-text {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  margin: 0 0 1rem 0;
+  line-height: 1.4;
+}
+
+.mock-credentials {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.credential-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  background: white;
+  border-radius: 6px;
+  border: 1px solid var(--border-color);
+}
+
+.credential-label {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 0.8125rem;
+  min-width: 50px;
+}
+
+.credential-value {
+  font-family: 'Courier New', monospace;
+  color: var(--primary-color);
+  font-weight: 600;
+  font-size: 0.875rem;
+  background: rgba(102, 126, 234, 0.1);
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  flex: 1;
+  text-align: left;
 }
 
 .loading-container {

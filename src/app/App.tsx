@@ -2,7 +2,9 @@ import { Routes, Route, Navigate } from 'react-router-dom'
 import { AuthProvider } from '@/auth/AuthContext'
 import ProtectedRoute from '@/routes/ProtectedRoute'
 import LoginPage from '@/pages/login/LoginPage'
-import HomePage from '@/pages/home/HomePage'
+import EmployeesListPage from '@/pages/employees/EmployeesListPage'
+import CreateEmployeePage from '@/pages/employees/CreateEmployeePage'
+import EditEmployeePage from '@/pages/employees/EditEmployeePage'
 
 function App() {
   return (
@@ -10,14 +12,31 @@ function App() {
       <Routes>
         <Route path="/login" element={<LoginPage />} />
         <Route
-          path="/"
+          path="/employees"
           element={
             <ProtectedRoute>
-              <HomePage />
+              <EmployeesListPage />
             </ProtectedRoute>
           }
         />
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route
+          path="/employees/create"
+          element={
+            <ProtectedRoute>
+              <CreateEmployeePage />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/employees/edit/:id"
+          element={
+            <ProtectedRoute>
+              <EditEmployeePage />
+            </ProtectedRoute>
+          }
+        />
+        <Route path="/" element={<Navigate to="/employees" replace />} />
+        <Route path="*" element={<Navigate to="/employees" replace />} />
       </Routes>
     </AuthProvider>
   )

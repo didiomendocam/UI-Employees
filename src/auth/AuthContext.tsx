@@ -1,5 +1,7 @@
 import { createContext, useEffect, useState, ReactNode } from 'react'
 import { loginRequest } from './auth.service'
+import { mockService } from '@/services/mock.service'
+import toast from 'react-hot-toast'
 
 type AuthContextType = {
   token: string | null
@@ -7,6 +9,7 @@ type AuthContextType = {
   login: (email: string, password: string) => Promise<void>
   logout: () => void
   loading: boolean
+  isMockMode?: boolean
 }
 
 export const AuthContext = createContext<AuthContextType>({} as AuthContextType)
@@ -14,10 +17,14 @@ export const AuthContext = createContext<AuthContextType>({} as AuthContextType)
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [token, setToken] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
+  const [isMockMode, setIsMockMode] = useState(false)
 
   useEffect(() => {
     const storedToken = localStorage.getItem('token')
     if (storedToken) {
+      // Verifica se é token mockado
+      const isMock = mockService.isMockTokenValid(storedToken)
+      setIsMockMode(isMock)
       setToken(storedToken)
     }
     setLoading(false)
@@ -34,6 +41,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           const expirationTime = Date.now() + data.expiresIn * 1000
           localStorage.setItem('tokenExpiration', expirationTime.toString())
         }
+        
+        // Verifica se é token mockado
+        const isMock = mockService.isMockTokenValid(data.accessToken)
+        setIsMockMode(isMock)
+        
         setToken(data.accessToken)
       } else {
         throw new Error('Token não recebido do servidor')
@@ -45,7 +57,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   function logout() {
     localStorage.removeItem('token')
+    localStorage.removeItem('tokenExpiration')
     setToken(null)
+    setIsMockMode(false)
+    toast.success('Logout realizado com sucesso!')
     window.location.href = '/login'
   }
 
@@ -57,6 +72,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         login,
         logout,
         loading,
+        isMockMode,
       }}
     >
       {children}

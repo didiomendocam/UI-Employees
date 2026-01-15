@@ -1,6 +1,8 @@
 import { useState, FormEvent } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '@/auth/useAuth'
+import { DEFAULT_USER } from '@/services/mock.service'
+import toast from 'react-hot-toast'
 import '@/styles/login.css'
 
 export default function LoginPage() {
@@ -18,7 +20,8 @@ export default function LoginPage() {
 
     try {
       await login(email, password)
-      navigate('/')
+      toast.success('Login realizado com sucesso!')
+      navigate('/employees')
     } catch (err: any) {
       // Tratamento de erro do backend Api-Employee
       const errorMessage =
@@ -26,6 +29,7 @@ export default function LoginPage() {
         err.response?.data?.message ||
         'Credenciais inválidas. Tente novamente.'
       setError(errorMessage)
+      toast.error(errorMessage)
     } finally {
       setLoading(false)
     }
@@ -111,14 +115,14 @@ export default function LoginPage() {
           )}
 
           <div className="form-group">
-            <label htmlFor="email" className="form-label">
-              Email
-            </label>
-            <div className="input-wrapper">
+            <div className="form-label-row">
+              <label htmlFor="email" className="form-label">
+                Email
+              </label>
               <svg
-                className="input-icon"
-                width="20"
-                height="20"
+                className="form-label-icon"
+                width="18"
+                height="18"
                 viewBox="0 0 20 20"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
@@ -131,29 +135,29 @@ export default function LoginPage() {
                   strokeLinejoin="round"
                 />
               </svg>
-              <input
-                id="email"
-                type="email"
-                placeholder="seu.email@exemplo.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                className="form-input"
-                disabled={loading}
-                autoComplete="email"
-              />
             </div>
+            <input
+              id="email"
+              type="email"
+              placeholder="seu.email@exemplo.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              className="form-input"
+              disabled={loading}
+              autoComplete="email"
+            />
           </div>
 
           <div className="form-group">
-            <label htmlFor="password" className="form-label">
-              Senha
-            </label>
-            <div className="input-wrapper">
+            <div className="form-label-row">
+              <label htmlFor="password" className="form-label">
+                Senha
+              </label>
               <svg
-                className="input-icon"
-                width="20"
-                height="20"
+                className="form-label-icon"
+                width="18"
+                height="18"
                 viewBox="0 0 20 20"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
@@ -173,18 +177,18 @@ export default function LoginPage() {
                   strokeLinejoin="round"
                 />
               </svg>
-              <input
-                id="password"
-                type="password"
-                placeholder="••••••••"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-                className="form-input"
-                disabled={loading}
-                autoComplete="current-password"
-              />
             </div>
+            <input
+              id="password"
+              type="password"
+              placeholder="••••••••"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+              className="form-input"
+              disabled={loading}
+              autoComplete="current-password"
+            />
           </div>
 
           <button
@@ -252,7 +256,50 @@ export default function LoginPage() {
         </form>
 
         <div className="login-footer">
-          <p>© 2024 UI Employees. Todos os direitos reservados.</p>
+          <div className="mock-credentials-info">
+            <div className="mock-info-header">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 20 20"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M10 18C14.4183 18 18 14.4183 18 10C18 5.58172 14.4183 2 10 2C5.58172 2 2 5.58172 2 10C2 14.4183 5.58172 18 10 18Z"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                />
+                <path
+                  d="M10 6V10"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+                <path
+                  d="M10 14H10.01"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <span>Modo Offline Disponível</span>
+            </div>
+            <p className="mock-info-text">
+              Se o backend estiver offline, use as credenciais abaixo:
+            </p>
+            <div className="mock-credentials">
+              <div className="credential-item">
+                <span className="credential-label">Email:</span>
+                <span className="credential-value">{DEFAULT_USER.email}</span>
+              </div>
+              <div className="credential-item">
+                <span className="credential-label">Senha:</span>
+                <span className="credential-value">{DEFAULT_USER.password}</span>
+              </div>
+            </div>
+          </div>
+          <p className="copyright">© 2024 UI Employees. Todos os direitos reservados.</p>
         </div>
       </div>
     </div>

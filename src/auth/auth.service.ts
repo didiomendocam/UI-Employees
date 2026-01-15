@@ -1,4 +1,5 @@
 import api from '@/shared/api'
+import { mockService, isBackendOffline } from '@/services/mock.service'
 
 export interface LoginRequest {
   email: string
@@ -13,6 +14,7 @@ export interface LoginResponse {
 /**
  * Realiza a autenticação do usuário através do backend Api-Employee
  * Utiliza a camada de Application da arquitetura hexagonal
+ * Se o backend estiver offline, usa serviço mockado
  * @param email - Email do funcionário
  * @param password - Senha do funcionário
  * @returns LoginResponse com accessToken e expiresIn
@@ -30,6 +32,12 @@ export async function loginRequest(
 
     return response.data
   } catch (error: any) {
+    // Se backend estiver offline, usa serviço mockado
+    if (isBackendOffline(error)) {
+      console.warn('Backend offline, usando serviço mockado para autenticação')
+      return await mockService.login(email, password)
+    }
+
     // Tratamento de erro do backend
     if (error.response?.status === 401) {
       throw new Error(
