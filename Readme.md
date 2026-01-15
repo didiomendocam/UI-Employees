@@ -51,6 +51,21 @@ npm run preview
 npm run lint
 ```
 
+### Testes
+
+```bash
+# Executar todos os testes
+npm test
+
+# Executar em modo watch
+npm test -- --watch
+
+# Executar com cobertura
+npm test -- --coverage
+```
+
+**Nota**: Os testes requerem Node.js 18+ para execução completa. Veja [TESTES.md](./TESTES.md) para mais detalhes.
+
 ## 📁 Estrutura do Projeto
 
 ```
@@ -73,15 +88,45 @@ ui-employees/
 └── README.md
 ```
 
+## 🔌 Integração com Backend
+
+Este projeto está integrado com o backend **Api-Employee** que utiliza arquitetura hexagonal.
+
+### Configuração da API
+
+A URL base da API pode ser configurada através da variável de ambiente:
+
+```bash
+VITE_API_BASE_URL=http://localhost:5063/api
+```
+
+Por padrão, a aplicação utiliza `http://localhost:5063/api` (porta padrão do backend Api-Employee).
+
+### Endpoint de Autenticação
+
+O login utiliza o endpoint `/api/auth/login` do backend, que:
+- Recebe: `{ email: string, password: string }`
+- Retorna: `{ accessToken: string, expiresIn: number }`
+- Utiliza a camada de **Application** da arquitetura hexagonal
+
+### Fluxo de Autenticação
+
+1. Usuário preenche email e senha na tela de login
+2. Frontend envia requisição para `POST /api/auth/login`
+3. Backend valida credenciais através do `LoginHandler` (Application layer)
+4. Backend retorna JWT token se credenciais válidas
+5. Frontend armazena token no localStorage
+6. Token é enviado automaticamente em requisições subsequentes via interceptor
+
 ## 🎯 Próximos Passos
 
-- [ ] Implementar autenticação
+- [x] Implementar autenticação ✅
+- [x] Adicionar testes unitários ✅
 - [ ] Criar páginas de listagem de funcionários
 - [ ] Implementar CRUD de funcionários
 - [ ] Adicionar validação de formulários
 - [ ] Implementar tratamento de erros
-- [ ] Adicionar testes unitários
 
 ## 📝 Notas
 
-Este é um projeto em fase inicial. As funcionalidades serão implementadas gradualmente.
+Este projeto está integrado com o backend Api-Employee e utiliza a arquitetura hexagonal para comunicação com a API.

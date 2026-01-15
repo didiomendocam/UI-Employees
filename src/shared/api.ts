@@ -1,7 +1,7 @@
 import axios, { AxiosInstance } from 'axios'
 
-// Configuração base da API
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api'
+// Configuração base da API - Backend Api-Employee
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5063/api'
 
 // Cria instância do Axios
 const api: AxiosInstance = axios.create({

@@ -20,9 +20,12 @@ export default function LoginPage() {
       await login(email, password)
       navigate('/')
     } catch (err: any) {
-      setError(
-        err.response?.data?.message || 'Credenciais inválidas. Tente novamente.'
-      )
+      // Tratamento de erro do backend Api-Employee
+      const errorMessage =
+        err.message ||
+        err.response?.data?.message ||
+        'Credenciais inválidas. Tente novamente.'
+      setError(errorMessage)
     } finally {
       setLoading(false)
     }
